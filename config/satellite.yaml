@@ -1,0 +1,31 @@
+# Voice Satellite Configuration
+
+satellite_id: satellite-livingroom
+room: living-room
+
+audio:
+  input_device: null         # null = system default, or device index/name
+  output_device: null
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  vad_aggressiveness: 2      # 0 (least aggressive) to 3 (most aggressive)
+  silence_threshold_ms: 800
+  max_speech_seconds: 30.0
+
+wake_word:
+  engine: openwakeword
+  model_name: hey_jarvis     # or: alexa, hey_mycroft, etc.
+  sensitivity: 0.5
+  cooldown_seconds: 2.0
+
+transport:
+  server_url: ws://192.168.1.100:8786/v1/stream
+  reconnect_min_delay: 1.0
+  reconnect_max_delay: 60.0
+  reconnect_multiplier: 2.0
+  ping_interval: 25.0
+
+push_to_talk: false
+ack_sound_path: assets/ack.wav
+log_level: INFO

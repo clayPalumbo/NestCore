@@ -1,0 +1,89 @@
+# Voice Satellite Server Configuration
+# Secrets (HA_TOKEN, OPENCLAW_API_KEY) should be in .env
+
+stt:
+  provider: faster_whisper
+  model_size: base.en        # tiny.en, base.en, small.en, medium.en, large-v3
+  device: cpu                # cpu or cuda
+  compute_type: int8         # int8, float16, float32
+  language: en
+  beam_size: 5
+
+tts:
+  provider: piper
+  model: en_US-lessac-medium
+  output_sample_rate: 22050
+  piper_data_dir: ./piper_data
+
+homeassistant:
+  url: http://homeassistant.local:8123
+  # token loaded from HA_TOKEN env var
+  entity_allowlist: []       # empty = allow all entities
+  sensitive_domains:
+    - lock
+    - cover
+    - alarm_control_panel
+  request_timeout: 10.0
+
+openclaw:
+  enabled: false
+  endpoint: http://localhost:3000
+  # api_key loaded from OPENCLAW_API_KEY env var
+  agent_id: voice-satellite   # Routes to the Piper agent
+  timeout: 30.0
+
+router:
+  home_keywords:
+    - turn on
+    - turn off
+    - switch on
+    - switch off
+    - set
+    - dim
+    - brighten
+    - open
+    - close
+    - lock
+    - unlock
+    - start
+    - stop
+    - pause
+    - resume
+    - play
+    - temperature
+    - thermostat
+    - fan
+    - light
+    - lamp
+    - garage
+    - door
+    - vacuum
+    - clean
+    - what is the
+    - is the
+    - are the
+  openclaw_keywords:
+    - remind me
+    - schedule
+    - create
+    - search
+    - find
+    - email
+    - message
+    - send
+    - look up
+    - research
+    - help me
+    - write
+    - draft
+    - plan
+    - analyze
+
+transport:
+  host: "0.0.0.0"
+  port: 8786
+  ping_interval: 30.0
+  ping_timeout: 10.0
+  max_connections: 50
+
+log_level: INFO
